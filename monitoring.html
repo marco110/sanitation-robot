@@ -1306,7 +1306,8 @@
       const [vehicleStatus, setVehicleStatus] = useState(isFromDetail ? 'running' : 'idle'); // idle, running, paused_local, paused_parking, terminated
       const [showParkingModal, setShowParkingModal] = useState(false);
       const [showModifyModal, setShowModifyModal] = useState(false);
-      const [modifyData, setModifyData] = useState({ sweepCount: 2, route: '清扫路线一' });
+      // execMode: immediate=立即切换（停当前任务马上执行新任务）；after=完成后执行（当前任务做完再执行新任务）
+      const [modifyData, setModifyData] = useState({ sweepCount: 2, route: '清扫路线一', execMode: 'immediate' });
       const [showDebugModal, setShowDebugModal] = useState(false);
       const [showDebugPanel, setShowDebugPanel] = useState(false);
       const [showDebugVehicleDropdown, setShowDebugVehicleDropdown] = useState(false);
@@ -2207,11 +2208,46 @@
                     <option value="综合楼周边路线">综合楼周边路线</option>
                   </select>
                 </div>
+                {/* 执行方式（单选） */}
+                <div className="mb-4">
+                  <label className="block text-xs text-gray-400 mb-2">执行方式</label>
+                  <div className="space-y-2">
+                    {[
+                      { value: 'immediate', title: '立即切换', desc: '停止当前作业，马上执行新任务' },
+                      { value: 'after', title: '完成后执行', desc: '当前作业执行完毕后，再执行新任务' },
+                    ].map(opt => {
+                      const active = modifyData.execMode === opt.value;
+                      return (
+                        <button
+                          key={opt.value}
+                          type="button"
+                          onClick={() => setModifyData({ ...modifyData, execMode: opt.value })}
+                          className="w-full flex items-start gap-2 p-2 rounded text-left transition-colors"
+                          style={{
+                            background: active ? 'rgba(0,212,255,0.12)' : 'rgba(10,18,32,0.6)',
+                            border: '1px solid ' + (active ? 'rgba(0,212,255,0.5)' : '#1a3350'),
+                          }}
+                        >
+                          <span className="mt-0.5 w-3.5 h-3.5 rounded-full flex items-center justify-center flex-shrink-0" style={{ border: '1px solid ' + (active ? '#00D4FF' : '#33475f') }}>
+                            {active && <span className="w-2 h-2 rounded-full" style={{ background: '#00D4FF' }}></span>}
+                          </span>
+                          <span className="flex-1">
+                            <span className="block text-xs" style={{ color: active ? '#00D4FF' : '#cbd5e1' }}>{opt.title}</span>
+                            <span className="block text-[10px] text-gray-500 mt-0.5">{opt.desc}</span>
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
                 {/* 按钮 */}
                 <div className="flex gap-2">
                   <button
                     onClick={() => {
-                      alert(`已修改：清扫次数=${modifyData.sweepCount}，作业路线=${modifyData.route}`);
+                      const execText = modifyData.execMode === 'immediate'
+                        ? '立即切换（停止当前作业，马上执行新任务）'
+                        : '完成后执行（当前作业执行完毕后，再执行新任务）';
+                      alert(`已修改：清扫次数=${modifyData.sweepCount}，作业路线=${modifyData.route}，方式=${execText}`);
                       setShowModifyModal(false);
                     }}
                     className="flex-1 px-3 py-2 text-xs rounded bg-cyan-500/20 text-cyan-400 border border-cyan-500/40 hover:bg-cyan-500/30 transition-colors"
