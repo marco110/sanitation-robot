@@ -365,6 +365,15 @@
       { vin: 'LZGCN444455556666', plate: '鲁B6666', workType: '清扫作业', category: '洗扫车', model: '飞碟 T8', status: '作业中' },
     ];
 
+    // 所属单位选项
+    const ORGANIZATIONS = ['青岛港务环卫有限公司', '港城环卫服务有限公司', '蓝湾环境科技有限公司'];
+    // 各地区的默认所属单位（历史数据回显用）
+    const REGION_ORG = {
+      '港口A区': '青岛港务环卫有限公司',
+      '综合楼周边': '港城环卫服务有限公司',
+      '堆场C区': '蓝湾环境科技有限公司',
+    };
+
     // ================== 车辆下发选择弹窗 ==================
     function VehicleDeployModal({ title, subtitle, onClose, onConfirm, preSelected }) {
       const [selected, setSelected] = useState(new Set(preSelected || []));
@@ -530,6 +539,8 @@
     function UploadModal({ regionOptions, onClose, onUpload, initialRegion, mapType, uploadModalMode, currentUploadRegion }) {
       const [regionName, setRegionName] = useState(currentUploadRegion || '');
       const [newRegionName, setNewRegionName] = useState('');
+      // 所属单位：上传已有地区时默认带出该地区的单位
+      const [org, setOrg] = useState(REGION_ORG[currentUploadRegion] || ORGANIZATIONS[0]);
       const [version, setVersion] = useState('');
       const [desc, setDesc] = useState('');
       const [lidarFile, setLidarFile] = useState(null);
@@ -584,10 +595,10 @@
 
         const deployPlates = [...deployVehicles];
         if (lidarFile) {
-          onUpload({ regionName: finalRegion, desc: desc.trim(), file: lidarFile, type: 'lidar', version, deployVehicles: deployPlates });
+          onUpload({ regionName: finalRegion, org, desc: desc.trim(), file: lidarFile, type: 'lidar', version, deployVehicles: deployPlates });
         }
         if (vectorFile) {
-          onUpload({ regionName: finalRegion, desc: desc.trim(), file: vectorFile, type: 'vector', version, deployVehicles: deployPlates, mapServiceUrl: mapServiceUrl.trim() });
+          onUpload({ regionName: finalRegion, org, desc: desc.trim(), file: vectorFile, type: 'vector', version, deployVehicles: deployPlates, mapServiceUrl: mapServiceUrl.trim() });
         }
         setUploading(false);
         onClose();
@@ -616,6 +627,17 @@
             </div>
 
             <div className="p-5 space-y-5">
+              {/* 所属单位 */}
+              <div>
+                <label className="block text-sm text-gray-400 mb-1.5">所属单位</label>
+                <select value={org} onChange={e => setOrg(e.target.value)}
+                  className="w-full bg-[#0a1220] border border-[#1a3350] rounded-lg px-4 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-400/60 cursor-pointer"
+                  style={{ appearance: 'none', backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E")`, backgroundRepeat: 'no-repeat', backgroundPosition: 'right 12px center' }}
+                >
+                  {ORGANIZATIONS.map(o => <option key={o} value={o}>{o}</option>)}
+                </select>
+              </div>
+
               {/* 地区选择 */}
               <div>
                 <label className="block text-sm text-gray-400 mb-1.5">地区名称 <span className="text-red-400">*</span></label>
@@ -854,6 +876,14 @@
               <div className="rounded-lg overflow-hidden border border-[#1a3350]" style={{ height: 400 }}>
                 <VectorMapPreview mapType={item.type} width={700} height={400} />
               </div>
+              {/* 基本信息 */}
+              <div className="mt-4 flex items-center gap-2 text-sm">
+                <span className="text-gray-500">所属单位：</span>
+                <span className="text-cyan-400">{item.owner || REGION_ORG[item.regionName] || '—'}</span>
+                <span className="w-px h-3.5 bg-[#1a3350] mx-1"></span>
+                <span className="text-gray-500">地图类型：</span>
+                <span className="text-gray-300">{isVector ? '矢量地图' : '点云地图'}</span>
+              </div>
             </div>
             <div className="flex justify-end p-5 border-t border-[#1a3350]">
               <button onClick={onClose} className="px-5 py-2 rounded-lg text-white text-sm border border-[#1a3350] hover:border-cyan-400/40 transition-colors">关闭</button>
@@ -959,12 +989,13 @@
       const filteredVector = regions.flatMap(r => mapData[r].vector);
       const totalVersions = allLidarVersions.length + allVectorVersions.length;
 
-      const handleUpload = ({ regionName, desc, file, type, version, deployVehicles, mapServiceUrl }) => {
+      const handleUpload = ({ regionName, org, desc, file, type, version, deployVehicles, mapServiceUrl }) => {
         const newId = (type === 'lidar' ? 'LC' : 'VC') + String(Date.now()).slice(-4);
         setMapData(prev => {
           const newItem = {
             id: newId,
             regionName, version: version || '1.0.0',
+            owner: org || ORGANIZATIONS[0],
             uploadTime: new Date().toLocaleString('zh-CN', { year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }).replace(/\//g, '-'),
             uploader: '李运营',
             desc,

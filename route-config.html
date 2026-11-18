@@ -162,33 +162,36 @@
     // ─── Default Data ────────────────────────────────────────────────────────────
 
     const DEFAULT_ROUTES = [
-      { id: 'r1', label: '路线 A - 园区主干道',  time: '约 60 分钟', waypoints: [
+      { id: 'r1', label: '路线 A - 园区主干道',  time: '约 60 分钟', mapName: '港口A区', waypoints: [
         { x: 100, y: 100, label: '起点', heading: 90 },
         { x: 500, y: 200, label: '终点', heading: 270 }
       ]},
-      { id: 'r2', label: '路线 B - 商业街区',  time: '约 78 分钟', waypoints: [
+      { id: 'r2', label: '路线 B - 商业街区',  time: '约 78 分钟', mapName: '综合楼周边', waypoints: [
         { x: 120, y: 80, label: '起点', heading: 135 },
         { x: 300, y: 120, label: '途经点 2', heading: 45 },
         { x: 450, y: 180, label: '终点', heading: 315 }
       ]},
-      { id: 'r3', label: '路线 C - 居民小区',  time: '约 45 分钟', waypoints: [
+      { id: 'r3', label: '路线 C - 居民小区',  time: '约 45 分钟', mapName: '堆场C区', waypoints: [
         { x: 80, y: 120, label: '起点', heading: 45 },
         { x: 200, y: 200, label: '途经点 2', heading: 180 },
         { x: 350, y: 150, label: '终点', heading: 0 }
       ]},
-      { id: 'r4', label: '路线 D - 公园绿道',  time: '约 55 分钟', waypoints: [
+      { id: 'r4', label: '路线 D - 公园绿道',  time: '约 55 分钟', mapName: '港口A区', waypoints: [
         { x: 80, y: 120, label: '办公楼门口垃圾桶', heading: 90 },
         { x: 200, y: 200, label: '途经点 2', heading: 270 }
       ]}
     ];
 
     const DEFAULT_PARKING_SPOTS = [
-      { id: 'p1', name: '停车场 A区', location: '园区东北角', capacity: 5, occupied: 3, status: 'normal', lat: 31.2304, lng: 121.4737, heading: 0, desc: '配备充电桩，可容纳5辆车' },
-      { id: 'p2', name: '停车场 B区', location: '园区西南角', capacity: 8, occupied: 6, status: 'normal', lat: 31.2284, lng: 121.4717, heading: 90, desc: '大型停车场，适合大型车辆停放' },
-      { id: 'p3', name: '充电站 1号', location: '园区中心', capacity: 4, occupied: 4, status: 'full', lat: 31.2294, lng: 121.4727, heading: 180, desc: '快速充电站，支持快充模式' },
-      { id: 'p4', name: '维修区', location: '园区西北角', capacity: 3, occupied: 1, status: 'normal', lat: 31.2314, lng: 121.4707, heading: 270, desc: '提供日常维护和紧急维修服务' },
-      { id: 'p5', name: '停车场 C区', location: '园区东南角', capacity: 6, occupied: 0, status: 'idle', lat: 31.2274, lng: 121.4747, heading: 45, desc: '备用停车区，24小时开放' }
+      { id: 'p1', name: '停车场 A区', location: '园区东北角', capacity: 5, occupied: 3, status: 'normal', lat: 31.2304, lng: 121.4737, heading: 0, desc: '配备充电桩，可容纳5辆车', mapName: '港口A区' },
+      { id: 'p2', name: '停车场 B区', location: '园区西南角', capacity: 8, occupied: 6, status: 'normal', lat: 31.2284, lng: 121.4717, heading: 90, desc: '大型停车场，适合大型车辆停放', mapName: '综合楼周边' },
+      { id: 'p3', name: '充电站 1号', location: '园区中心', capacity: 4, occupied: 4, status: 'full', lat: 31.2294, lng: 121.4727, heading: 180, desc: '快速充电站，支持快充模式', mapName: '港口A区' },
+      { id: 'p4', name: '维修区', location: '园区西北角', capacity: 3, occupied: 1, status: 'normal', lat: 31.2314, lng: 121.4707, heading: 270, desc: '提供日常维护和紧急维修服务', mapName: '堆场C区' },
+      { id: 'p5', name: '停车场 C区', location: '园区东南角', capacity: 6, occupied: 0, status: 'idle', lat: 31.2274, lng: 121.4747, heading: 45, desc: '备用停车区，24小时开放', mapName: '堆场C区' }
     ];
+
+    // 所属地图选项（与地图管理页的地区一致）
+    const MAP_OPTIONS = ['港口A区', '综合楼周边', '堆场C区'];
 
     // ─── Modal Component ────────────────────────────────────────────────────────
 
@@ -359,6 +362,10 @@
                 <div style={{ fontSize: 14, fontWeight: 600, color: '#e2e8f0', fontFamily: 'Noto Sans SC, sans-serif' }}>{route.name || route.label}</div>
               </div>
               <div style={{ background: '#080f1e', padding: '12px', borderRadius: 10, border: '1px solid #1a3350' }}>
+                <div style={{ fontSize: 11, color: '#64748b', marginBottom: 6, fontFamily: 'Noto Sans SC, sans-serif' }}>所属地图</div>
+                <div style={{ fontSize: 14, fontWeight: 600, color: '#e2e8f0', fontFamily: 'Noto Sans SC, sans-serif' }}>{route.mapName || '—'}</div>
+              </div>
+              <div style={{ background: '#080f1e', padding: '12px', borderRadius: 10, border: '1px solid #1a3350' }}>
                 <div style={{ fontSize: 11, color: '#64748b', marginBottom: 6, fontFamily: 'Noto Sans SC, sans-serif' }}>途经点数</div>
                 <div style={{ fontSize: 14, fontWeight: 600, color: '#f1f5f9', fontFamily: 'Inter, sans-serif' }}>{route.waypoints.length} 个</div>
               </div>
@@ -451,6 +458,8 @@
       );
       const [routeName, setRouteName] = useState(initialRoute?.name || initialRoute?.label?.replace(/路线 [A-Z] - /, '') || '');
       const [routeDesc, setRouteDesc] = useState('');
+      // 所属地图：编辑已有路线时带出，否则默认第一项
+      const [mapName, setMapName] = useState(initialRoute?.mapName || MAP_OPTIONS[0]);
       const [activeBtn, setActiveBtn] = useState('select');
       const [hovered, setHovered] = useState(null);
       const [dragging, setDragging] = useState(null);
@@ -649,6 +658,7 @@
           id: initialRoute?.id || ('r_' + Date.now()),
           label: `路线 ${letter} - ${routeName}`,
           name: routeName,
+          mapName,
           waypoints,
         };
         onSave(newRoute);
@@ -675,6 +685,18 @@
           <div style={{ margin: '14px 20px', height: 1, background: 'linear-gradient(90deg, transparent, #1a3350, transparent)' }} />
 
           <div style={{ padding: '0 20px 16px', display: 'flex', flexDirection: 'column', gap: 12 }}>
+            <div>
+              <label style={{ fontSize: 12, color: '#94a3b8', marginBottom: 6, display: 'block', fontFamily: 'Noto Sans SC, sans-serif' }}>所属地图</label>
+              <select
+                className="input-base"
+                value={mapName}
+                onChange={e => setMapName(e.target.value)}
+                style={{ appearance: 'none', backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E")`, backgroundRepeat: 'no-repeat', backgroundPosition: 'right 12px center', cursor: 'pointer' }}
+              >
+                {MAP_OPTIONS.map(m => <option key={m} value={m}>{m}</option>)}
+              </select>
+            </div>
+
             <div>
               <label style={{ fontSize: 12, color: '#94a3b8', marginBottom: 6, display: 'block', fontFamily: 'Noto Sans SC, sans-serif' }}>路线名称</label>
               <input
@@ -829,6 +851,8 @@
       const canvasRef = useRef(null);
       const [name, setName] = useState(initialSpot?.name || '');
       const [location, setLocation] = useState(initialSpot?.location || '');
+      // 所属地图：编辑已有停车点时带出，否则默认第一项
+      const [mapName, setMapName] = useState(initialSpot?.mapName || MAP_OPTIONS[0]);
       const [coords, setCoords] = useState({ 
         lat: initialSpot?.lat || null, 
         lng: initialSpot?.lng || null 
@@ -969,6 +993,7 @@
           id: initialSpot?.id || ('p_' + Date.now()),
           name,
           location,
+          mapName,
           heading,
           ...coords,
         };
@@ -996,6 +1021,18 @@
           <div style={{ margin: '14px 20px', height: 1, background: 'linear-gradient(90deg, transparent, #1a3350, transparent)' }} />
 
           <div style={{ padding: '0 20px 16px', display: 'flex', flexDirection: 'column', gap: 14 }}>
+            <div>
+              <label style={{ fontSize: 12, color: '#94a3b8', marginBottom: 6, display: 'block', fontFamily: 'Noto Sans SC, sans-serif' }}>所属地图</label>
+              <select
+                className="input-base"
+                value={mapName}
+                onChange={e => setMapName(e.target.value)}
+                style={{ appearance: 'none', backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E")`, backgroundRepeat: 'no-repeat', backgroundPosition: 'right 12px center', cursor: 'pointer' }}
+              >
+                {MAP_OPTIONS.map(m => <option key={m} value={m}>{m}</option>)}
+              </select>
+            </div>
+
             <div>
               <label style={{ fontSize: 12, color: '#94a3b8', marginBottom: 6, display: 'block', fontFamily: 'Noto Sans SC, sans-serif' }}>停车点名称</label>
               <input
@@ -1235,6 +1272,10 @@
               <div style={{ background: '#080f1e', padding: '14px', borderRadius: 10, border: '1px solid #1a3350' }}>
                 <div style={{ fontSize: 11, color: '#64748b', marginBottom: 6, fontFamily: 'Noto Sans SC, sans-serif' }}>停车点名称</div>
                 <div style={{ fontSize: 15, fontWeight: 600, color: '#e2e8f0', fontFamily: 'Noto Sans SC, sans-serif' }}>{spot.name}</div>
+              </div>
+              <div style={{ background: '#080f1e', padding: '14px', borderRadius: 10, border: '1px solid #1a3350' }}>
+                <div style={{ fontSize: 11, color: '#64748b', marginBottom: 6, fontFamily: 'Noto Sans SC, sans-serif' }}>所属地图</div>
+                <div style={{ fontSize: 15, fontWeight: 600, color: '#e2e8f0', fontFamily: 'Noto Sans SC, sans-serif' }}>{spot.mapName || '—'}</div>
               </div>
               <div style={{ background: '#080f1e', padding: '14px', borderRadius: 10, border: '1px solid #1a3350' }}>
                 <div style={{ fontSize: 11, color: '#64748b', marginBottom: 6, fontFamily: 'Noto Sans SC, sans-serif' }}>位置描述</div>
@@ -1536,6 +1577,12 @@
                               <IconTrash />
                             </button>
                           </div>
+                        </div>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 8 }}>
+                          <span style={{ fontSize: 11, color: '#475569', fontFamily: 'Inter, sans-serif' }}>所属地图：</span>
+                          <span style={{ padding: '2px 8px', borderRadius: 4, fontSize: 11, fontFamily: 'Noto Sans SC, sans-serif', background: 'rgba(0,212,255,0.1)', color: '#00D4FF' }}>
+                            {route.mapName || '未指定'}
+                          </span>
                         </div>
                         <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
                           <span style={{ fontSize: 11, color: '#475569', fontFamily: 'Inter, sans-serif' }}>途经点：</span>
