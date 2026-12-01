@@ -1679,6 +1679,13 @@
                             </button>
                           </div>
                         </div>
+                        {/* 所属地图 */}
+                        <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 8 }}>
+                          <span style={{ fontSize: 11, color: '#475569', fontFamily: 'Inter, sans-serif' }}>所属地图：</span>
+                          <span style={{ padding: '2px 8px', borderRadius: 4, fontSize: 11, fontFamily: 'Noto Sans SC, sans-serif', background: 'rgba(0,212,255,0.1)', color: '#00D4FF' }}>
+                            {spot.mapName || '未指定'}
+                          </span>
+                        </div>
                         {/* 位置描述 */}
                         <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                           <span style={{ fontSize: 11, color: '#475569' }}>位置：</span>
